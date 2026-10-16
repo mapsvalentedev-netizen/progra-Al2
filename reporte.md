@@ -2,20 +2,20 @@
 
 ## Integrantes
 
-- Integrante A:
-- Integrante B:
+- Integrante A: ALDO
+- Integrante B: ALFONSO GOMEZ URQUIZA GARCIA
 
 ## Base de datos
 
-Nombre:
+Nombre: VEHICULOS ELECTRICOS EN ESTADOS UNIDOS
 
-Fuente:
+Fuente: https://data.wa.gov/api/views/f6w7-q2d2/rows.csv?accessType=DOWNLOAD
 
-Descripción breve:
+Descripción breve: La base de datos muestra toda la posesion de vehiculos en Estados Unidos
 
 ## Exploración inicial
 
-Pendiente.
+La base de datos cuenta con 16 variables.
 
 ## Hallazgo del integrante A
 
@@ -23,7 +23,20 @@ Pendiente.
 
 ## Hallazgo del integrante B
 
-Pendiente.
+¿Cuáles son los diez valores más frecuentes de la variable Make?
+
+% tail -n +2 datos.csv | cut -d',' -f7 | sort | uniq -c | sort -nr | head      
+
+122291 TESLA
+20218 CHEVROLET
+15997 FORD
+15994 NISSAN
+14897 KIA
+14374 TOYOTA
+12581 HYUNDAI
+12395 BMW
+10150 RIVIAN
+8255 VOLVO
 
 ## Conclusión del equipo
 
