@@ -23,7 +23,7 @@ Pendiente.
 
 ## Hallazgo del integrante B
 
-Pendiente.
+Esto es una prueba inicial.
 
 ## Conclusión del equipo
 
