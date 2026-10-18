@@ -39,7 +39,7 @@ Pendiente.
 8255 VOLVO
 
 
-TESLA es el Maker numero uno de carros electricos en Estados Unidos, superando a TESLA por mas de un 83% al siguiente en la lista que es Chevrolet.
+TESLA es el Maker numero uno de carros electricos en Estados Unidos, superando a CHEVROLET por mas de un 83%.
 
 ## Conclusión del equipo
 
