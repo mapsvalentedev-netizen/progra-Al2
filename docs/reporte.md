@@ -92,6 +92,7 @@ La gran mayoría de los vehículos eléctricos registrados son modelos recientes
 ¿Cuáles son los diez valores más frecuentes de la variable Make?
 
 % tail -n +2 datos.csv | cut -d',' -f7 | sort | uniq -c | sort -nr | head      
+quita el header | refiere a la columna 7 | Ordena para el consecuente unique | encuentra los valor unicos | ordena los valores unicos de mayor a menor | muestra los primeros cinco results
 
 122291 TESLA
 20218 CHEVROLET
