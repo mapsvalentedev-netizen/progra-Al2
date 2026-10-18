@@ -17,6 +17,15 @@ Descripción breve: La base de datos muestra toda la posesion de vehiculos elect
 
 La base de datos cuenta con 16 variables.
 
+#1. Directorio: `pwd` (Resultado: /home/@usuariogithub/progra-Al2/data)
+
+#2. Tamaño del archivo: `ls -lh data/datos.csv` (Resultado: Aprox. 40MB)
+
+#3. Número de líneas: `wc -l data/datos.csv` (Resultado: 191408)
+
+#4. Observaciones (sin encabezado): `tail -n +2 data/datos.csv | wc -l` (Resultado: 191407)
+
+#5. Primeras 5 filas.
 head datos.csv 
 VIN (1-10),County,City,State,Postal Code,Model Year,Make,Model,Electric Vehicle Type,Clean Alternative Fuel Vehicle (CAFV) Eligibility,Electric Range,Legislative District,DOL Vehicle ID,Vehicle Location,Electric Utility,2020 GEOID
 3FMTK3SU8P,King,Seattle,WA,98177,2023,FORD,MUSTANG MACH-E,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,32,254622924,POINT (-122.37238 47.74068),CITY OF SEATTLE - (WA)|CITY OF TACOMA - (WA),53033000402
@@ -29,7 +38,7 @@ KNDPYDDH0R,Thurston,Olympia,WA,98502,2024,KIA,SPORTAGE,Plug-in Hybrid Electric V
 5YJXCBE23K,King,Kirkland,WA,98033,2019,TESLA,MODEL X,Battery Electric Vehicle (BEV),Clean Alternative Fuel Vehicle Eligible,289,45,195738217,POINT (-122.2066 47.67887),PUGET SOUND ENERGY INC||CITY OF TACOMA - (WA),53033022401
 1N4BZ0CP1H,King,Auburn,WA,98092,2017,NISSAN,LEAF,Battery Electric Vehicle (BEV),Clean Alternative Fuel Vehicle Eligible,107,47,242562876,POINT (-122.18263 47.31825),PUGET SOUND ENERGY INC||CITY OF TACOMA - (WA),53033029602
 
-
+#6. Ultimas 5 filas.
 tail datos.csv 
 5UX43EU03S,King,Seattle,WA,98146,2025,BMW,X5,Plug-in Hybrid Electric Vehicle (PHEV),Clean Alternative Fuel Vehicle Eligible,40,34,272111654,POINT (-122.36322 47.49736),CITY OF SEATTLE - (WA)|CITY OF TACOMA - (WA),53033026500
 7SAYGAEE3S,King,Seattle,WA,98118,2025,TESLA,MODEL Y,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,37,279126508,POINT (-122.28083 47.54693),CITY OF SEATTLE - (WA)|CITY OF TACOMA - (WA),53033011101
@@ -42,7 +51,7 @@ WB533CF05P,King,Seattle,WA,98109,2023,BMW,IX,Battery Electric Vehicle (BEV),Elig
 1C4JJXR67P,Stevens,Loon Lake,WA,99148,2023,JEEP,WRANGLER,Plug-in Hybrid Electric Vehicle (PHEV),Not eligible due to low battery range,21,7,251080987,POINT (-117.63731 48.06288),NO KNOWN ELECTRIC UTILITY SERVICE,53065951301
 1C4RJYB67P,Spokane,Deer Park,WA,99006,2023,JEEP,GRAND CHEROKEE,Plug-in Hybrid Electric Vehicle (PHEV),Not eligible due to low battery range,25,7,256123444,POINT (-117.47154 47.95431),BONNEVILLE POWER ADMINISTRATION||AVISTA CORP||INLAND POWER & LIGHT COMPANY,53063010301
 
-
+#7. Nombre de las columnas.
 head -n 1 datos.csv | tr ',' '\n' | cat -n
      1	VIN (1-10)
      2	County
