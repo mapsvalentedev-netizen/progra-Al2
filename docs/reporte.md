@@ -108,7 +108,7 @@ TESLA fue la numero uno, seguido por Chevrolet con 83% menos presencia.
 
 ## Conclusión del equipo
 
-ESTADO_CONCLUSION: PENDIENTE
+ESTADO_CONCLUSION: El principal hallazgo del análisis de la base de datos es que los vehículos 2023 lideran el mercado.
 
 ## Reflexión sobre Git
 
