@@ -108,7 +108,7 @@ TESLA fue la numero uno, seguido por Chevrolet con 83% menos presencia.
 
 ## Conclusión del equipo
 
-ESTADO_CONCLUSION: Los datos muestran principalmente que...
+ESTADO_CONCLUSION: Los datos muestran principalmente que Tesla lleva la delantera en venta de autos electricos en estados Unidos por mucho mas que sus competidores.
 
 ## Reflexión sobre Git
 
