@@ -38,6 +38,9 @@ Pendiente.
 10150 RIVIAN
 8255 VOLVO
 
+
+TESLA es el Maker numero uno de carros electricos en Estados Unidos, superando a CHEVROLET por mas de un 83%.
+
 ## Conclusión del equipo
 
 ESTADO_CONCLUSION: PENDIENTE
