@@ -108,7 +108,8 @@ TESLA fue la numero uno, seguido por Chevrolet con 83% menos presencia.
 
 ## Conclusión del equipo
 
-ESTADO_CONCLUSION: Los datos muestran principalmente que Tesla lleva la delantera en venta de autos electricos en estados Unidos por mucho mas que sus competidores.
+ESTADO_CONCLUSION: Los principales hallazgos del análisis fueron: 1) los vehículos 2023 lideran el mercado y 2) Tesla lleva la delantera en venta de autos electricos en Estados Unidos.
+
 
 ## Reflexión sobre Git
 
