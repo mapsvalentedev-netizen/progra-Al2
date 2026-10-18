@@ -108,7 +108,8 @@ TESLA fue la numero uno, seguido por Chevrolet con 83% menos presencia.
 
 ## Conclusión del equipo
 
-ESTADO_CONCLUSION: El principal hallazgo del análisis de la base de datos es que los vehículos 2023 lideran el mercado.
+ESTADO_CONCLUSION: Los principales hallazgos del análisis fueron: 1) los vehículos 2023 lideran el mercado y 2) Tesla lleva la delantera en venta de autos electricos en Estados Unidos.
+
 
 ## Reflexión sobre Git
 
