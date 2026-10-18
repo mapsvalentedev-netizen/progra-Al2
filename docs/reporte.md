@@ -114,10 +114,10 @@ ESTADO_CONCLUSION: Los principales hallazgos del análisis fueron: 1) los vehíc
 ## Reflexión sobre Git
 
 1 ¿Por qué en la primera parte ambas personas pudieron modificar docs/reporte.md sin generar un conflicto?
-Porque estábamos actualizando partes diferentes del branch
+Porque estábamos actualizando partes diferentes de un archivo en distintas ramas.
 
 2 ¿Por qué en la segunda parte sí apareció un conflicto?
-Porque estabamos modificando la misma linea
+Porque estabamos modificando la misma linea del mismo archivo.
 
 3 ¿Qué información les dio git status durante la resolución?
 En GitHub This branch has conflicts that must be resolved
