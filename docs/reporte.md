@@ -11,7 +11,7 @@ Nombre: VEHICULOS ELECTRICOS EN ESTADOS UNIDOS
 
 Fuente: https://data.wa.gov/api/views/f6w7-q2d2/rows.csv?accessType=DOWNLOAD
 
-Descripción breve: La base de datos muestra toda la posesion de vehiculos en Estados Unidos
+Descripción breve: La base de datos muestra toda la posesion de vehiculos electricos  en Estados Unidos
 
 ## Exploración inicial
 
@@ -49,6 +49,8 @@ La gran mayoría de los vehículos eléctricos registrados son modelos recientes
 12395 BMW
 10150 RIVIAN
 8255 VOLVO
+
+TESLA fue la numero uno, seguido por Chevrolet con 83% menos presencia.
 
 ## Conclusión del equipo
 
