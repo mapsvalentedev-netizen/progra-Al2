@@ -77,6 +77,14 @@ head -n 1 datos.csv | tr ',' '\n' | cat -n
 
 % tail -n +2 data/datos.csv | cut -d',' -f6 | sort | uniq -c | sort -nr | head -5
 
+### Explicación del comando
+* `tail -n +2 data/datos.csv`: Lee el archivo omitiendo la primera línea (para saltarse el encabezado de las columnas).
+* `cut -d',' -f6`: Divide cada línea usando la coma como separador y extrae únicamente la sexta columna, que corresponde al año del modelo (Model Year).
+* `sort`: Ordena los años extraídos de manera secuencial para agrupar los que son iguales.
+* `uniq -c`: Revisa la lista ordenada y cuenta cuántas veces se repite cada año, colocando el total al lado de cada uno.
+* `sort -nr`: Toma esos resultados y los vuelve a ordenar numéricamente (`-n`) y en reversa (`-r`), de modo que el año con más vehículos quede hasta arriba.
+* `head -5`: Corta la lista para mostrarte únicamente los primeros 5 renglones (el Top 5).
+
 ### Resultado
 39634 2023
 27832 2022
