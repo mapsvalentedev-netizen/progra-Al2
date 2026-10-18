@@ -108,7 +108,7 @@ TESLA fue la numero uno, seguido por Chevrolet con 83% menos presencia.
 
 ## Conclusión del equipo
 
-ESTADO_CONCLUSION: PENDIENTE
+ESTADO_CONCLUSION: Los datos muestran principalmente que...
 
 ## Reflexión sobre Git
 
