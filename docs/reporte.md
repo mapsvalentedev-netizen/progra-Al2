@@ -113,4 +113,44 @@ ESTADO_CONCLUSION: Los principales hallazgos del análisis fueron: 1) los vehíc
 
 ## Reflexión sobre Git
 
-Pendiente.
+1 ¿Por qué en la primera parte ambas personas pudieron modificar docs/reporte.md sin generar un conflicto?
+Porque estábamos actualizando partes diferentes del branch
+
+2 ¿Por qué en la segunda parte sí apareció un conflicto?
+Porque estabamos modificando la misma linea
+
+3 ¿Qué información les dio git status durante la resolución?
+En GitHub This branch has conflicts that must be resolved
+Use the web editor or the command line to resolve conflicts before continuing.
+* docs/reporte.md
+
+En la terminal nos mando esto
+nothing to commit, working tree clean
+aldoher@Aldo:~/progra-Al2$ git pull origin main
+From github.com:mapsvalentedev-netizen/progra-Al2
+ * branch            main       -> FETCH_HEAD
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint: 
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint: 
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+
+4 ¿Qué hicieron para resolver el conflicto?
+La persona que estaba atrasada, regreso a su rama e hizo git pull origin main, lo que ocasiono que chocaran las dos versiones y entonces ya se le quitaron los headers de conflicto para que pudiera ya correr como si nada
+
+5 ¿Resolver un conflicto significa necesariamente escoger la versión de una sola persona?
+No, se pueden las dos o una o la otra. La persona que revisa el conflicto es quien toma la decisión (obviamente teniendo sus permisos)
+
+6 ¿Qué prácticas podrían utilizar en un proyecto real para reducir conflictos?
+Siempre antes de empezar a trabajar hacer git pull origin main desde las nuevas ramas. Coordinarnos en cuanto a quien va a trabajar con que linea en caso de estar en el mismo archivo para hacerlo en fases.
+
+7¿Qué diferencia observaron entre trabajar en una rama y trabajar directamente en main?
+Al trabajar en una rama, una vez que ya se hizo y aprobó un pull request ya deja de servir y tenemos que hacer una nueva, entonces es mas trabajo pero la ventaja es que podemos trabajar de manera simultánea y decidir cuando es el mejor momento para integrar los cambios de todos aquellos que los hayan realizado.
+
