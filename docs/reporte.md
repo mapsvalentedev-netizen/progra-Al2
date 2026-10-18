@@ -17,6 +17,51 @@ Descripción breve: La base de datos muestra toda la posesion de vehiculos elect
 
 La base de datos cuenta con 16 variables.
 
+head datos.csv 
+VIN (1-10),County,City,State,Postal Code,Model Year,Make,Model,Electric Vehicle Type,Clean Alternative Fuel Vehicle (CAFV) Eligibility,Electric Range,Legislative District,DOL Vehicle ID,Vehicle Location,Electric Utility,2020 GEOID
+3FMTK3SU8P,King,Seattle,WA,98177,2023,FORD,MUSTANG MACH-E,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,32,254622924,POINT (-122.37238 47.74068),CITY OF SEATTLE - (WA)|CITY OF TACOMA - (WA),53033000402
+JM3KKEHA8S,Thurston,Yelm,WA,98597,2025,MAZDA,CX-90,Plug-in Hybrid Electric Vehicle (PHEV),Not eligible due to low battery range,26,2,277791643,POINT (-122.60735 46.94239),PUGET SOUND ENERGY INC,53067012412
+5YJ3E1EB8J,King,Sammamish,WA,98075,2018,TESLA,MODEL 3,Battery Electric Vehicle (BEV),Clean Alternative Fuel Vehicle Eligible,215,41,347418676,POINT (-122.03539 47.61344),PUGET SOUND ENERGY INC||CITY OF TACOMA - (WA),53033032224
+JHMZC5F12K,Island,Oak Harbor,WA,98277,2019,HONDA,CLARITY,Plug-in Hybrid Electric Vehicle (PHEV),Clean Alternative Fuel Vehicle Eligible,47,10,223620701,POINT (-122.64682 48.29077),PUGET SOUND ENERGY INC,53029970800
+1C4RJXN65R,Kitsap,Bremerton,WA,98312,2024,JEEP,WRANGLER,Plug-in Hybrid Electric Vehicle (PHEV),Not eligible due to low battery range,21,26,256402674,POINT (-122.65223 47.57192),PUGET SOUND ENERGY INC,53035080600
+5YJ3E1EA3J,Kitsap,Bainbridge Island,WA,98110,2018,TESLA,MODEL 3,Battery Electric Vehicle (BEV),Clean Alternative Fuel Vehicle Eligible,215,23,295732972,POINT (-122.521 47.62759),PUGET SOUND ENERGY INC,53035090800
+KNDPYDDH0R,Thurston,Olympia,WA,98502,2024,KIA,SPORTAGE,Plug-in Hybrid Electric Vehicle (PHEV),Clean Alternative Fuel Vehicle Eligible,34,22,265842895,POINT (-122.92018 47.04575),PUGET SOUND ENERGY INC,53067010600
+5YJXCBE23K,King,Kirkland,WA,98033,2019,TESLA,MODEL X,Battery Electric Vehicle (BEV),Clean Alternative Fuel Vehicle Eligible,289,45,195738217,POINT (-122.2066 47.67887),PUGET SOUND ENERGY INC||CITY OF TACOMA - (WA),53033022401
+1N4BZ0CP1H,King,Auburn,WA,98092,2017,NISSAN,LEAF,Battery Electric Vehicle (BEV),Clean Alternative Fuel Vehicle Eligible,107,47,242562876,POINT (-122.18263 47.31825),PUGET SOUND ENERGY INC||CITY OF TACOMA - (WA),53033029602
+
+
+tail datos.csv 
+5UX43EU03S,King,Seattle,WA,98146,2025,BMW,X5,Plug-in Hybrid Electric Vehicle (PHEV),Clean Alternative Fuel Vehicle Eligible,40,34,272111654,POINT (-122.36322 47.49736),CITY OF SEATTLE - (WA)|CITY OF TACOMA - (WA),53033026500
+7SAYGAEE3S,King,Seattle,WA,98118,2025,TESLA,MODEL Y,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,37,279126508,POINT (-122.28083 47.54693),CITY OF SEATTLE - (WA)|CITY OF TACOMA - (WA),53033011101
+3GN7DMRP5T,Snohomish,Lake Stevens,WA,98258,2026,CHEVROLET,EQUINOX,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,44,286850378,POINT (-122.06402 48.01497),PUGET SOUND ENERGY INC,53061052606
+WB533CF05P,King,Seattle,WA,98109,2023,BMW,IX,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,36,244650269,POINT (-122.34845 47.63283),CITY OF SEATTLE - (WA)|CITY OF TACOMA - (WA),53033007203
+7SAYGAEE2S,Snohomish,Everett,WA,98204,2025,TESLA,MODEL Y,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,38,274014611,POINT (-122.24128 47.91088),PUGET SOUND ENERGY INC,53061041906
+5YJ3E1EA6T,King,Kent,WA,98031,2026,TESLA,MODEL 3,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,47,292759134,POINT (-122.20125 47.39318),PUGET SOUND ENERGY INC||CITY OF TACOMA - (WA),53033029408
+5YJ3E1EA4R,Franklin,Pasco,WA,99301,2024,TESLA,MODEL 3,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,9,272852555,POINT (-119.09467 46.23542),BONNEVILLE POWER ADMINISTRATION||PUD NO 1 OF FRANKLIN COUNTY,53021020503
+5YJ3E1EC5M,Snohomish,Snohomish,WA,98296,2021,TESLA,MODEL 3,Battery Electric Vehicle (BEV),Eligibility unknown as battery range has not been researched,0,44,166817724,POINT (-122.15134 47.88512),PUGET SOUND ENERGY INC,53061052121
+1C4JJXR67P,Stevens,Loon Lake,WA,99148,2023,JEEP,WRANGLER,Plug-in Hybrid Electric Vehicle (PHEV),Not eligible due to low battery range,21,7,251080987,POINT (-117.63731 48.06288),NO KNOWN ELECTRIC UTILITY SERVICE,53065951301
+1C4RJYB67P,Spokane,Deer Park,WA,99006,2023,JEEP,GRAND CHEROKEE,Plug-in Hybrid Electric Vehicle (PHEV),Not eligible due to low battery range,25,7,256123444,POINT (-117.47154 47.95431),BONNEVILLE POWER ADMINISTRATION||AVISTA CORP||INLAND POWER & LIGHT COMPANY,53063010301
+
+
+head -n 1 datos.csv | tr ',' '\n' | cat -n
+     1	VIN (1-10)
+     2	County
+     3	City
+     4	State
+     5	Postal Code
+     6	Model Year
+     7	Make
+     8	Model
+     9	Electric Vehicle Type
+    10	Clean Alternative Fuel Vehicle (CAFV) Eligibility
+    11	Electric Range
+    12	Legislative District
+    13	DOL Vehicle ID
+    14	Vehicle Location
+    15	Electric Utility
+    16	2020 GEOID
+
+
 ## Hallazgo del integrante A
 
 ¿Cuáles son los 5 años de modelo (model year) con más vehículos registrados?
