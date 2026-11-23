@@ -114,6 +114,7 @@ docker-compose.override.yml
 data/
 *.csv
 *.parquet
+*.duckdb
 
 # Matrices y modelos entrenados
 matrices/
