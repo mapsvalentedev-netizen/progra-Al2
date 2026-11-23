@@ -1,0 +1,72 @@
+---
+title: "Billboard Hot 100: qué caracteriza el éxito comercial (1958–2026)"
+author:
+  - Alfonso Gómez Urquiza García
+  - Aldo Jesús Hernández Gutiérrez
+lang: es
+language:
+  title-block-author-single: "Autor"
+  title-block-author-plural: "Autores"
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    theme: cosmo
+    embed-resources: true
+---
+
+## Pregunta central
+
+¿Qué patrones de éxito en el Billboard Hot 100 pueden orientar las decisiones de agencias de músicos y casas productoras? El reporte revisa cinco dimensiones: el volumen de lanzamientos, la permanencia en la lista, el dominio del puesto #1, el regreso de canciones de catálogo y las canciones de temporada.
+
+El Billboard Hot 100 es el ranking semanal de las 100 canciones más populares en Estados Unidos. Lo publica la revista Billboard con base en ventas, radio y, en años recientes, streaming. Los datos cubren 3,564 semanas, del 4 de agosto de 1958 al 21 de noviembre de 2026, con 356,400 registros, 32,828 canciones y 11,333 artistas. El reporte está dirigido a agencias de músicos y casas productoras que buscan decidir qué lanzar, cómo promoverlo y en qué derechos invertir. El proceso de datos y el código están en el repositorio del proyecto.
+
+## Resumen ejecutivo
+
+1. Lanzar más canciones no asegura más semanas en la lista. Los artistas con más canciones tienden a durar menos por canción, mientras que artistas con catálogos medianos promedian hasta 20 semanas por canción.
+2. Las canciones de catálogo están regresando a la lista. En los 2010 y 2020 regresaron 76 canciones después de 10 años o más fuera, frente a 16 en todas las décadas anteriores juntas.
+3. Una canción de temporada exitosa regresa cada año. "All I Want For Christmas Is You" llega al #1 cada temporada desde 2019, y 33 canciones navideñas han vuelto a la lista en cinco o más temporadas.
+
+## Resultados
+
+![Lanzar más canciones no se traduce en más semanas por canción. Fuente: elaboración propia con datos del Billboard Hot 100 (1958–2026).](imgs/figura_01_artistas_volumen_permanencia.png){fig-alt="Dispersión de artistas con 30 o más canciones: canciones distintas contra semanas promedio por canción, con el Top 10 por volumen destacado"}
+
+**Interpretación.** Lanzar más canciones no asegura que cada una dure en la lista. Entre los 111 artistas con 30 o más canciones, los que más lanzan tienden a promediar menos semanas por canción. Glee Cast lanzó 183 canciones y promedió 1 semana por canción. Future, Rod Wave y YoungBoy Never Broke Again promedian 3 semanas. Mariah Carey, Luke Combs y Keith Urban tienen menos de 40 canciones y promedian entre 18 y 20 semanas. Para una agencia, concentrar la promoción en menos canciones puede rendir más semanas que saturar la lista con lanzamientos. El promedio divide las semanas de cada artista entre sus canciones distintas.
+
+![Las canciones que más duran son recientes, y la mitad nunca llegó al #1. Fuente: elaboración propia con datos del Billboard Hot 100 (1958–2026).](imgs/figura_02_top10_canciones_semanas.png){fig-alt="Barras horizontales con las 10 canciones con más semanas en el Hot 100, coloreadas según si llegaron al #1"}
+
+**Interpretación.** Una canción puede durar años en la lista sin llegar al #1. Las 10 canciones con más semanas debutaron desde 2000, y seis de ellas desde 2019. "Lose Control" lidera con 112 semanas. Cinco de las 10 nunca llegaron al #1, como "Sail", que duró 79 semanas con un pico en el #17. Para una productora, conviene medir el éxito de un lanzamiento por su permanencia y no solo por su posición máxima. Las semanas provienen del contador oficial de Billboard para cada combinación de canción y artista.
+
+![Los clásicos convertían más canciones en #1, y Taylor Swift compite por volumen. Fuente: elaboración propia con datos del Billboard Hot 100 (1958–2026).](imgs/figura_03_top10_artistas_no1.png){fig-alt="Barras horizontales con los 10 artistas con más canciones #1 y el porcentaje de sus canciones que llegó al #1"}
+
+**Interpretación.** Taylor Swift es la única artista reciente con una cifra de canciones #1 comparable a los clásicos. Tiene 14, el tercer lugar histórico, detrás de The Beatles con 19 y Mariah Carey con 16. Entre los artistas cuyo primer #1 llegó desde 2005, los siguientes tienen solo 6: Rihanna, Katy Perry, Bruno Mars, Drake y Ariana Grande. Su estrategia combina mucho volumen con varios #1, aunque solo el 6 % de sus 251 canciones llegó a la cima. Para una agencia que tenga el #1 de Billboard como meta, la estrategia de lanzamientos de Taylor Swift es el referente actual más cercano. El conteo usa el crédito exacto de cada artista, sin sumar colaboraciones.
+
+![Hoy las canciones duran más en la lista, pero pasan menos de ese tiempo en el #1. Fuente: elaboración propia con datos del Billboard Hot 100 (1958–2026).](imgs/figura_04_top10_canciones_no1.png){fig-alt="Dispersión de semanas en el #1 contra semanas totales en la lista, con las canciones del Top coloreadas por década de su primer #1"}
+
+**Interpretación.** Las canciones de catálogo siguen ganando semanas en el #1. "All I Want For Christmas Is You" debutó en la lista en 2000 y es la segunda canción con más semanas en el #1, con 22, todas ganadas desde 2019. El regreso del catálogo es una tendencia: 76 canciones volvieron a la lista en los 2010 y 2020 después de 10 años o más fuera, frente a 16 en todas las décadas anteriores juntas. Algunas regresaron a lo más alto, como "Rockin' Around The Christmas Tree", que llegó al #1, y "Thriller" y "Bohemian Rhapsody", que llegaron al #2. Para una productora, adquirir derechos de canciones de catálogo para samplearlas o interpolarlas puede ser una buena inversión. La figura también muestra que hoy las canciones duran más en la lista, pero pasan una parte menor de ese tiempo en el #1. Cada canción se ubica por la década de su primer #1.
+
+![All I Want For Christmas Is You llega al #1 cada año desde 2019. Fuente: elaboración propia con datos del Billboard Hot 100 (2000–2026).](imgs/figura_05_aiwfc_presencia_anual.png){fig-alt="Barras por año con las semanas en el Hot 100 de All I Want For Christmas Is You y su mejor posición en cada año"}
+
+**Interpretación.** Una canción de temporada exitosa regresa a la lista cada año. "All I Want For Christmas Is You" llega al #1 cada temporada desde 2019. En 2000 solo alcanzó el #83 y tardó 19 años en llegar a la cima. No es un caso aislado: 33 canciones navideñas han vuelto a la lista en cinco o más temporadas. También hay casos recientes, como "Santa Tell Me" de Ariana Grande, con 8 temporadas, y "Underneath The Tree" de Kelly Clarkson, con 10. Para una agencia, crear una canción de temporada con identidad propia puede asegurar presencia cada año. El conteo de la figura usa el año calendario, por lo que cada temporada navideña queda dividida entre dos años.
+
+## Conclusiones
+
+Las agencias deberían medir el éxito por permanencia y no solo por volumen o posición máxima. Lanzar más canciones no asegura más semanas, y muchas de las canciones más longevas nunca llegaron al #1.
+
+Pocos artistas recientes acumulan muchas canciones #1. Taylor Swift es la excepción y el mejor caso de estudio para una agencia que tenga esa meta.
+
+El catálogo y las canciones de temporada son activos de largo plazo. Las canciones antiguas regresan a la lista con más frecuencia que antes, y una canción navideña consolidada regresa cada año. Ambos casos justifican invertir en derechos y en repertorio de temporada.
+
+## Limitaciones
+
+Los datos no miden ventas ni ingresos. El Hot 100 es un ranking relativo de popularidad. No registra unidades vendidas, reproducciones ni regalías. Por eso las recomendaciones sobre inversión deben validarse con datos de ingresos.
+
+Las épocas no se comparan sin matices. Billboard pasó de medir ventas físicas y radio a medir descargas y streaming. También cambió sus reglas para canciones recurrentes y de temporada. Las diferencias entre décadas pueden reflejar esas reglas y no solo el gusto del público.
+
+Los datos solo incluyen las canciones que llegaron al Hot 100, no el catálogo completo de cada artista. Por eso no se puede saber si lanzar más canciones aumenta las probabilidades de entrar a la lista o de llegar al #1. La recomendación de concentrar la promoción en menos canciones debe validarse con el catálogo completo.
+
+No todos los regresos de catálogo tienen la misma causa. Varios coinciden con fechas de temporada o con la muerte del artista, como Whitney Houston o Prince.
+
+Los datos reflejan solo a Estados Unidos y no describen la popularidad en otros países. El análisis es descriptivo: muestra patrones, pero no explica por qué una canción tiene éxito.
+
+Los datos terminan el 21 de noviembre de 2026, así que ese año está incompleto. El campo de artista guarda las colaboraciones como créditos compuestos, por lo que los conteos por artista no suman sus colaboraciones.
