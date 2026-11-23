@@ -233,7 +233,7 @@ El reporte está en [`docs/reporte.qmd`](docs/reporte.qmd).
 
 ![Top 10 artistas con más canciones #1](docs/imgs/figura_03_top10_artistas_no1.png)
 
-**P4: el catálogo sigue ganando semanas en el #1.** "All I Want For Christmas Is You" es la segunda canción con más semanas en el #1 (22), todas ganadas desde 2019. En los 2010 y 2020 regresaron a la lista 76 canciones después de 10 años o más fuera, frente a 16 en todas las décadas anteriores.
+**P4: el catálogo sigue ganando semanas en el #1.** "All I Want For Christmas Is You" es la segunda canción con más semanas en el #1 (22), todas ganadas desde 2019. En los 2010 y 2020 regresaron a la lista 74 canciones después de 10 años o más fuera, frente a 16 en todas las décadas anteriores.
 
 ![Semanas en el #1 frente a semanas totales](docs/imgs/figura_04_top10_canciones_no1.png)
 
