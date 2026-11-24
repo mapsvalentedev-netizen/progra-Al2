@@ -24,7 +24,7 @@ El Billboard Hot 100 es el ranking semanal de las 100 canciones más populares e
 ## Resumen ejecutivo
 
 1. Lanzar más canciones no asegura más semanas en la lista. Los artistas con más canciones tienden a durar menos por canción, mientras que artistas con catálogos medianos promedian hasta 20 semanas por canción.
-2. Las canciones de catálogo están regresando a la lista. En los 2010 y 2020 regresaron 76 canciones después de 10 años o más fuera, frente a 16 en todas las décadas anteriores juntas.
+2. Las canciones de catálogo están regresando a la lista. En los 2010 y 2020 regresaron 74 canciones después de 10 años o más fuera, frente a 16 en todas las décadas anteriores juntas.
 3. Una canción de temporada exitosa regresa cada año. "All I Want For Christmas Is You" llega al #1 cada temporada desde 2019, y 33 canciones navideñas han vuelto a la lista en cinco o más temporadas.
 
 ## Resultados
@@ -43,7 +43,7 @@ El Billboard Hot 100 es el ranking semanal de las 100 canciones más populares e
 
 ![Hoy las canciones duran más en la lista, pero pasan menos de ese tiempo en el #1. Fuente: elaboración propia con datos del Billboard Hot 100 (1958–2026).](imgs/figura_04_top10_canciones_no1.png){fig-alt="Dispersión de semanas en el #1 contra semanas totales en la lista, con las canciones del Top coloreadas por década de su primer #1"}
 
-**Interpretación.** Las canciones de catálogo siguen ganando semanas en el #1. "All I Want For Christmas Is You" debutó en la lista en 2000 y es la segunda canción con más semanas en el #1, con 22, todas ganadas desde 2019. El regreso del catálogo es una tendencia: 76 canciones volvieron a la lista en los 2010 y 2020 después de 10 años o más fuera, frente a 16 en todas las décadas anteriores juntas. Algunas regresaron a lo más alto, como "Rockin' Around The Christmas Tree", que llegó al #1, y "Thriller" y "Bohemian Rhapsody", que llegaron al #2. Para una productora, adquirir derechos de canciones de catálogo para samplearlas o interpolarlas puede ser una buena inversión. La figura también muestra que hoy las canciones duran más en la lista, pero pasan una parte menor de ese tiempo en el #1. Cada canción se ubica por la década de su primer #1.
+**Interpretación.** Las canciones de catálogo siguen ganando semanas en el #1. "All I Want For Christmas Is You" debutó en la lista en 2000 y es la segunda canción con más semanas en el #1, con 22, todas ganadas desde 2019. El regreso del catálogo es una tendencia: 74 canciones volvieron a la lista en los 2010 y 2020 después de 10 años o más fuera, frente a 16 en todas las décadas anteriores juntas. Algunas regresaron a lo más alto, como "Rockin' Around The Christmas Tree", que llegó al #1, y "Thriller" y "Bohemian Rhapsody", que llegaron al #2. Para una productora, adquirir derechos de canciones de catálogo para samplearlas o interpolarlas puede ser una buena inversión. La figura también muestra que hoy las canciones duran más en la lista, pero pasan una parte menor de ese tiempo en el #1. Cada canción se ubica por la década de su primer #1.
 
 ![All I Want For Christmas Is You llega al #1 cada año desde 2019. Fuente: elaboración propia con datos del Billboard Hot 100 (2000–2026).](imgs/figura_05_aiwfc_presencia_anual.png){fig-alt="Barras por año con las semanas en el Hot 100 de All I Want For Christmas Is You y su mejor posición en cada año"}
 
