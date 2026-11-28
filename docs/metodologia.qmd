@@ -1,0 +1,55 @@
+---
+title: "Metodología"
+subtitle: "Billboard Hot 100: qué caracteriza el éxito comercial (1958–2026)"
+author:
+  - Alfonso Gómez Urquiza García
+  - Aldo Jesús Hernández Gutiérrez
+lang: es
+language:
+  title-block-author-single: "Autor"
+  title-block-author-plural: "Autores"
+format:
+  html:
+    toc: true
+    toc-title: "Contenido"
+    embed-resources: true
+    theme: cosmo
+---
+
+Esta página describe cómo se obtuvieron y procesaron los datos del [reporte](reporte.html).
+
+## Proceso de datos
+
+Los datos provienen del repositorio público [utdata/rwd-billboard-data](https://github.com/utdata/rwd-billboard-data), archivo hot-100-current.csv. El archivo se cargó en DuckDB y se procesó en tres capas.
+
+| Capa | Tabla | Filas | Una fila es |
+|---|---|---:|---|
+| raw | `raw.billboard_hot_100_current` | 356,400 | Una canción en una semana, copiada tal cual del archivo |
+| clean | `clean.billboard_hot_100` | 356,400 | Una canción en una semana, con tipos corregidos y un identificador único |
+| model | `model.billboard_cancion_anio` | 40,006 | Una canción en un año calendario |
+
+Las cinco preguntas se respondieron sobre la capa model. Las gráficas se hicieron con seaborn. Todo el código está en los notebooks del repositorio.
+
+## Decisiones de calidad de datos
+
+Una canción se identifica por su título y su artista juntos. Hay 27,148 títulos distintos, pero 32,828 combinaciones de título y artista.
+
+Las semanas en el #1 se calcularon contando las semanas en la posición 1. La columna original de semanas en el #1 tiene 99.997 % de valores vacíos.
+
+Las semanas en la lista nunca se sumaron entre filas. La columna original es un contador acumulado.
+
+Se conservaron 29 empates de posición entre 1958 y 1989. Billboard los publicó así.
+
+Se conservaron las dos versiones de "Unchained Melody" que coincidieron 13 semanas en 1990. En la capa model cuentan como una sola canción.
+
+La columna de posición de la semana anterior marca los debuts de dos formas. Hasta 2021 vienen vacíos y desde 2022 vienen como 0. Ambos casos se tratan como faltantes.
+
+## Limitaciones técnicas
+
+El campo de artista guarda créditos compuestos, como "Artista A Featuring Artista B". Por eso los conteos por artista no suman sus colaboraciones.
+
+Las semanas en la lista de una canción pueden variar un poco entre secciones. La sección de canciones con más semanas usa el contador que publica Billboard. La sección de semanas en el #1 cuenta las semanas en que la canción aparece en los datos. Por eso "All I Want For Christmas Is You" suma 79 semanas en la primera y 80 en la segunda. La diferencia es mayor cuando cambia el crédito de una canción. Billboard cuenta 77 semanas para "Levitating", pero solo 37 aparecen acreditadas a Dua Lipa sola. El resto aparece como colaboración con DaBaby.
+
+Los datos terminan el 21 de noviembre de 2026, así que ese año está incompleto. "Choosin' Texas" sigue en el #1. A "All I Want For Christmas Is You" le falta diciembre, su mes más fuerte.
+
+Agrupar por año calendario divide en dos las temporadas que cruzan diciembre y enero.
