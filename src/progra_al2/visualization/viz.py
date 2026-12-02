@@ -1,10 +1,58 @@
+from collections.abc import Callable
 from pathlib import Path
 
 from adjustText import adjust_text
 import matplotlib.pyplot as plt
 import pandas as pd
 import seaborn as sns
-from typing import Callable
+
+COLOR_TEXTO = "#1a202c"
+COLOR_SUBTITULO = "#4a5568"
+COLOR_GRIS_LINEA = "#a0aec0"
+COLOR_GRIS_TEXTO = "#718096"
+
+
+def _estilizar_ejes(
+    ax: plt.Axes,
+    *,
+    etiqueta_x: str,
+    etiqueta_y: str,
+    titulo: str,
+    subtitulo: str,
+    color_subtitulo: str = COLOR_SUBTITULO,
+    despine_kwargs: dict[str, bool] | None = None,
+) -> None:
+    """Aplica etiquetas, título, subtítulo, despine y ajuste de márgenes estándar."""
+    ax.set_xlabel(etiqueta_x)
+    ax.set_ylabel(etiqueta_y)
+    ax.set_title(titulo, loc="left", fontsize=13, pad=24)
+    ax.text(
+        0,
+        1.015,
+        subtitulo,
+        transform=ax.transAxes,
+        fontsize=9,
+        color=color_subtitulo,
+        va="bottom",
+    )
+    sns.despine(**(despine_kwargs or {}))
+    plt.tight_layout()
+
+
+def _guardar_y_mostrar(
+    fig: plt.Figure,
+    ruta_salida: str | Path,
+    *,
+    dpi: int = 160,
+    mostrar: bool = True,
+) -> None:
+    """Crea la carpeta destino si no existe, guarda la figura y la muestra si aplica."""
+    destino = Path(ruta_salida)
+    destino.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(destino, dpi=dpi, bbox_inches="tight")
+
+    if mostrar:
+        plt.show()
 
 
 def graficar_dispersion_entidades(
@@ -25,9 +73,9 @@ def graficar_dispersion_entidades(
     top_n_y: int = 3,
     color_grupo_1: str = "#2b6cb0",
     color_grupo_2: str = "#cbd5e0",
-    color_mediana: str = "#a0aec0",
-    color_texto_mediana: str = "#718096",
-    color_subtitulo: str = "#4a5568",
+    color_mediana: str = COLOR_GRIS_LINEA,
+    color_texto_mediana: str = COLOR_GRIS_TEXTO,
+    color_subtitulo: str = COLOR_SUBTITULO,
     tamano_grupo_1: float = 110,
     tamano_grupo_2: float = 45,
     figsize: tuple[float, float] = (11, 7),
@@ -66,7 +114,6 @@ def graficar_dispersion_entidades(
         color=color_texto_mediana,
     )
 
-    # Identificación automática: entidades destacadas + top N en el eje Y
     entidades_a_etiquetar = set(df_destacados[col_entidad]) | set(
         df_plot.nlargest(top_n_y, col_y)[col_entidad]
     )
@@ -78,29 +125,22 @@ def graficar_dispersion_entidades(
             getattr(row, col_y),
             f"{getattr(row, col_entidad)} ({getattr(row, col_y):.0f})",
             fontsize=8,
-            color="#1a202c",
+            color=COLOR_TEXTO,
         )
         for row in df_etiquetas.itertuples()
     ]
 
-    ax.set_xlabel(etiqueta_x)
-    ax.set_ylabel(etiqueta_y)
     ax.set_ylim(0, df_plot[col_y].max() + 2)
     ax.legend(title=None, loc="upper right", frameon=True)
-    ax.set_title(titulo, loc="left", fontsize=13, pad=24)
-    ax.text(
-        0,
-        1.015,
-        subtitulo,
-        transform=ax.transAxes,
-        fontsize=9,
-        color=color_subtitulo,
-        va="bottom",
+    _estilizar_ejes(
+        ax,
+        etiqueta_x=etiqueta_x,
+        etiqueta_y=etiqueta_y,
+        titulo=titulo,
+        subtitulo=subtitulo,
+        color_subtitulo=color_subtitulo,
     )
-    sns.despine()
-    plt.tight_layout()
 
-    # Empuja las etiquetas para evitar encimarse entre sí y con los puntos
     adjust_text(
         textos,
         x=df_plot[col_x].to_numpy(),
@@ -109,15 +149,8 @@ def graficar_dispersion_entidades(
         arrowprops=dict(arrowstyle="-", color=color_mediana, lw=0.6),
     )
 
-    destino = Path(ruta_salida)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(destino, dpi=dpi, bbox_inches="tight")
-
-    if mostrar:
-        plt.show()
-
+    _guardar_y_mostrar(fig, ruta_salida, dpi=dpi, mostrar=mostrar)
     return fig, ax
-
 
 
 def graficar_barras_ranking_categorias(
@@ -143,7 +176,7 @@ def graficar_barras_ranking_categorias(
     subtitulo: str = "Subtítulo o nota metodológica",
     color_true: str = "#1a365d",
     color_false: str = "#63b3ed",
-    color_subtitulo: str = "#4a5568",
+    color_subtitulo: str = COLOR_SUBTITULO,
     loc_leyenda: str = "lower right",
     figsize: tuple[float, float] = (11, 6),
     dpi: int = 160,
@@ -151,7 +184,6 @@ def graficar_barras_ranking_categorias(
 ) -> tuple[plt.Figure, plt.Axes]:
     """Genera y guarda un gráfico de barras horizontales con anotaciones por fila."""
     df_plot = df_datos.copy()
-
     if col_etiqueta_secundaria:
         df_plot["_etiqueta_barra"] = (
             df_plot[col_etiqueta_principal].astype(str)
@@ -189,9 +221,7 @@ def graficar_barras_ranking_categorias(
         else:
             anio = getattr(row, col_anio)
             pico = getattr(row, col_pico)
-            texto_anotacion = (
-                f"{int(val_x)} sem. (debut {int(anio)}, pico #{int(pico)})"
-            )
+            texto_anotacion = f"{int(val_x)} sem. (debut {int(anio)}, pico #{int(pico)})"
 
         ax.text(
             val_x + offset_x_texto,
@@ -202,29 +232,18 @@ def graficar_barras_ranking_categorias(
         )
 
     ax.set_xlim(0, df_plot[col_valor].max() * factor_xlim)
-    ax.set_xlabel(etiqueta_x)
-    ax.set_ylabel(etiqueta_y)
     ax.legend(title=None, loc=loc_leyenda, frameon=True)
-    ax.set_title(titulo, loc="left", fontsize=13, pad=24)
-    ax.text(
-        0,
-        1.015,
-        subtitulo,
-        transform=ax.transAxes,
-        fontsize=9,
-        color=color_subtitulo,
-        va="bottom",
+    _estilizar_ejes(
+        ax,
+        etiqueta_x=etiqueta_x,
+        etiqueta_y=etiqueta_y,
+        titulo=titulo,
+        subtitulo=subtitulo,
+        color_subtitulo=color_subtitulo,
+        despine_kwargs={"left": True, "bottom": True},
     )
-    sns.despine(left=True, bottom=True)
-    plt.tight_layout()
 
-    destino = Path(ruta_salida)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(destino, dpi=dpi, bbox_inches="tight")
-
-    if mostrar:
-        plt.show()
-
+    _guardar_y_mostrar(fig, ruta_salida, dpi=dpi, mostrar=mostrar)
     return fig, ax
 
 
@@ -237,7 +256,6 @@ def graficar_barras_tasa_exito(
     col_total: str = "col_total",
     col_tasa_pct: str = "col_tasa_pct",
     etiqueta_exitos: str = "#1",
-    etiqueta_total: str = "total",
     plantilla_anotacion: Callable[[object], str] | None = None,
     offset_x_texto: float = 0.3,
     factor_xlim: float = 1.48,
@@ -246,7 +264,7 @@ def graficar_barras_tasa_exito(
     titulo: str = "Título del gráfico",
     subtitulo: str = "Subtítulo o nota metodológica",
     color_barra: str = "#2f855a",
-    color_subtitulo: str = "#4a5568",
+    color_subtitulo: str = COLOR_SUBTITULO,
     figsize: tuple[float, float] = (10, 5.5),
     dpi: int = 160,
     mostrar: bool = True,
@@ -282,29 +300,19 @@ def graficar_barras_tasa_exito(
         )
 
     ax.set_xlim(0, df_datos[col_exitos].max() * factor_xlim)
-    ax.set_xlabel(etiqueta_x)
-    ax.set_ylabel(etiqueta_y)
-    ax.set_title(titulo, loc="left", fontsize=13, pad=24)
-    ax.text(
-        0,
-        1.015,
-        subtitulo,
-        transform=ax.transAxes,
-        fontsize=9,
-        color=color_subtitulo,
-        va="bottom",
+    _estilizar_ejes(
+        ax,
+        etiqueta_x=etiqueta_x,
+        etiqueta_y=etiqueta_y,
+        titulo=titulo,
+        subtitulo=subtitulo,
+        color_subtitulo=color_subtitulo,
+        despine_kwargs={"left": True, "bottom": True},
     )
-    sns.despine(left=True, bottom=True)
-    plt.tight_layout()
 
-    destino = Path(ruta_salida)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(destino, dpi=dpi, bbox_inches="tight")
-
-    if mostrar:
-        plt.show()
-
+    _guardar_y_mostrar(fig, ruta_salida, dpi=dpi, mostrar=mostrar)
     return fig, ax
+
 
 def graficar_dispersion_proporciones_grupos(
     df_base: pd.DataFrame,
@@ -332,9 +340,9 @@ def graficar_dispersion_proporciones_grupos(
     titulo: str = "Título del gráfico",
     subtitulo: str = "Subtítulo o nota metodológica",
     color_base: str = "#cbd5e0",
-    color_linea_prop: str = "#a0aec0",
-    color_texto_prop: str = "#718096",
-    color_subtitulo: str = "#4a5568",
+    color_linea_prop: str = COLOR_GRIS_LINEA,
+    color_texto_prop: str = COLOR_GRIS_TEXTO,
+    color_subtitulo: str = COLOR_SUBTITULO,
     tamano_base: float = 18,
     tamano_destacado: float = 90,
     usar_adjust_text: bool = True,
@@ -356,17 +364,15 @@ def graficar_dispersion_proporciones_grupos(
         "#3182ce",
         "#6b46c1",
         "#d53f8c",
-        "#718096",
+        COLOR_GRIS_TEXTO,
     ]
-    base_paleta = paleta_grupos if paleta_grupos else colores_default
-    paleta_mapeada = dict(
-        zip(
-            grupos_ordenados,
-            [base_paleta[i % len(base_paleta)] for i in range(len(grupos_ordenados))],
-        )
-    )
+    base_paleta = paleta_grupos or colores_default
+    paleta_mapeada = {
+        grupo: base_paleta[i % len(base_paleta)]
+        for i, grupo in enumerate(grupos_ordenados)
+    }
 
-    # Separa ligeramente los puntos que coinciden en (x, y) para que se distingan los colores
+    # Separa ligeramente puntos que coinciden exactamente en (x, y) para distinguir colores
     conteo_grupo = df_top.groupby([col_x, col_y])[col_entidad].transform("count")
     orden_en_punto = df_top.groupby([col_x, col_y]).cumcount()
     df_top["_x_plot"] = (
@@ -429,58 +435,36 @@ def graficar_dispersion_proporciones_grupos(
             y_val,
             texto_etiqueta,
             fontsize=8,
-            color="#1a202c",
+            color=COLOR_TEXTO,
             bbox=dict(boxstyle="round,pad=0.15", fc="white", ec="none", alpha=0.85),
         )
         textos_anotados.append(txt)
 
     ax.set_xlim(0, x_max)
     ax.set_ylim(0, y_max)
-    ax.set_xlabel(etiqueta_x)
-    ax.set_ylabel(etiqueta_y)
-    ax.set_title(titulo, loc="left", fontsize=13, pad=24)
-    ax.text(
-        0,
-        1.015,
-        subtitulo,
-        transform=ax.transAxes,
-        fontsize=9,
-        color=color_subtitulo,
-        va="bottom",
-    )
     ax.legend(title=titulo_leyenda_grupos, loc=loc_leyenda, frameon=True)
-    sns.despine()
-    plt.tight_layout()
+    _estilizar_ejes(
+        ax,
+        etiqueta_x=etiqueta_x,
+        etiqueta_y=etiqueta_y,
+        titulo=titulo,
+        subtitulo=subtitulo,
+        color_subtitulo=color_subtitulo,
+    )
 
     if usar_adjust_text and textos_anotados:
-        try:
-            adjust_text(
-                textos_anotados,
-                x=df_top["_x_plot"].to_numpy(),
-                y=df_top[col_y].to_numpy(),
-                ax=ax,
-                expand=(1.4, 1.8),
-                arrowprops=dict(arrowstyle="-", color=color_texto_prop, lw=0.6),
-            )
-        except TypeError:
-            adjust_text(
-                textos_anotados,
-                x=df_top["_x_plot"].to_numpy(),
-                y=df_top[col_y].to_numpy(),
-                ax=ax,
-                expand_points=(1.4, 1.8),
-                expand_text=(1.3, 1.6),
-                arrowprops=dict(arrowstyle="-", color=color_texto_prop, lw=0.6),
-            )
+        adjust_text(
+            textos_anotados,
+            x=df_top["_x_plot"].to_numpy(),
+            y=df_top[col_y].to_numpy(),
+            ax=ax,
+            expand=(1.4, 1.8),
+            arrowprops=dict(arrowstyle="-", color=color_texto_prop, lw=0.6),
+        )
 
-    destino = Path(ruta_salida)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(destino, dpi=dpi, bbox_inches="tight")
-
-    if mostrar:
-        plt.show()
-
+    _guardar_y_mostrar(fig, ruta_salida, dpi=dpi, mostrar=mostrar)
     return fig, ax
+
 
 def graficar_barras_serie_anual_estado(
     df_anual: pd.DataFrame,
@@ -506,7 +490,7 @@ def graficar_barras_serie_anual_estado(
     color_destacado: str = "#c53030",
     color_secundario: str = "#feb2b2",
     color_sin_dato: str = "#e2e8f0",
-    color_subtitulo: str = "#4a5568",
+    color_subtitulo: str = COLOR_SUBTITULO,
     loc_leyenda: str = "upper left",
     figsize: tuple[float, float] = (12, 5),
     dpi: int = 160,
@@ -524,7 +508,6 @@ def graficar_barras_serie_anual_estado(
     def _clasificar_estado(val: object) -> str:
         if val == umbral_destacado:
             return etiqueta_destacado
-        # En pandas, NaN != NaN; si no es NaN pero tampoco cumple el umbral, está presente sin destacar
         if pd.notna(val):
             return etiqueta_secundario
         return etiqueta_sin_dato
@@ -562,27 +545,15 @@ def graficar_barras_serie_anual_estado(
 
     ax.tick_params(axis="x", rotation=rotacion_x)
     ax.set_ylim(0, df_plot[col_cantidad].max() + margen_ylim)
-    ax.set_xlabel(etiqueta_x)
-    ax.set_ylabel(etiqueta_y)
-    ax.set_title(titulo, loc="left", fontsize=13, pad=24)
-    ax.text(
-        0,
-        1.015,
-        subtitulo,
-        transform=ax.transAxes,
-        fontsize=9,
-        color=color_subtitulo,
-        va="bottom",
-    )
     ax.legend(title=None, loc=loc_leyenda, frameon=True)
-    sns.despine()
-    plt.tight_layout()
+    _estilizar_ejes(
+        ax,
+        etiqueta_x=etiqueta_x,
+        etiqueta_y=etiqueta_y,
+        titulo=titulo,
+        subtitulo=subtitulo,
+        color_subtitulo=color_subtitulo,
+    )
 
-    destino = Path(ruta_salida)
-    destino.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(destino, dpi=dpi, bbox_inches="tight")
-
-    if mostrar:
-        plt.show()
-
+    _guardar_y_mostrar(fig, ruta_salida, dpi=dpi, mostrar=mostrar)
     return fig, ax

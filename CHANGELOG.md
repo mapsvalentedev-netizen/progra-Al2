@@ -1,22 +1,11 @@
-A partir de la retroalimentacion de la profesora Elena sobra la Tarea 4, en este update se incluiran los siguientes cambios:
-1 Agregar el CHANGELOG (Alfonso) DONE
-2 OPCION 1 DE LAS INSTRUCCIONES (Aldo)
-3 Mejora de N01 (Aldo)
-4 Modular N02 (Alfonso) DONE
-5 Limpieza del README incluyendo quitar los resultados
-y pasar a bash las instrucciones de instalacion y de apertura del reporte con bash (Aldo)
-6 Nos reuniremos el jueves de la siguiente semana a la misma hora para trabajar en la dockerizacion del producto.
+# Registro de cambios (`CHANGELOG`)
 
-## NOTAS
+Resumen de las correcciones aplicadas a partir de la retroalimentación de la **Tarea 4** (rúbrica y comentarios de clase) y de los requisitos de reproducibilidad local del **Proyecto final**.
 
-PUNTO CUATRO
-Se tomaron cada una de las secciones de codigo de visualizacion generado por AI y entregado en la etapa anterior,
-una a una, y se pidio al LLM que tomase los parametros genericos para hacerlos reutilizables
-y se agregaron uno a uno al nuevo archivo src/visualization/viz.py. Los SQLs fueron creados en la etapa anterior
-con IA, tras haber seleccionado las variables que utilizariamos, asi como la estructura general que tendria
-la consulta.
-
-TLDR: Todas las formulas Modularización de 5 visualizaciones
-Se transformó el código suelto del notebook en funciones reutilizables dentro de viz.py
-con parámetros genéricos (nombres de columnas, títulos, rutas de salida y estilos)
-sin alterar la lógica ni el diseño original.
+| Retroalimentación | Cambio realizado |
+|---|---|
+| Las preguntas de `nb01` estaban agrupadas arriba y las respuestas repartidas abajo con formato inconsistente. | Se reorganizó [`notebooks/nb01_estructura_perfilado.ipynb`](notebooks/nb01_estructura_perfilado.ipynb) en 4 secciones numeradas con flujo estricto **Pregunta → Código → Respuesta** (`Q1–Q15`) y el mismo estilo visual de `nb02`, conservando todas las cifras, decisiones y conclusiones. |
+| Había funciones/imports repetidos en ambos notebooks (`myquery` repetido en cada celda de `nb01` e `importlib.reload` en `nb02`). | Se centralizaron todos los imports en la primera celda de código de cada notebook y se eliminaron las importaciones y recargas repetidas. |
+| Los notebooks contenían demasiado código de visualización y consultas SQL repetidas. | Se modularizaron las 5 gráficas en [`src/progra_al2/visualization/viz.py`](src/progra_al2/visualization/viz.py) (incluyendo `adjustText` para etiquetas) y se movieron las consultas de perfilado y análisis a [`src/progra_al2/analysis/profiling.py`](src/progra_al2/analysis/profiling.py) y [`src/progra_al2/analysis/queries.py`](src/progra_al2/analysis/queries.py), evitando barridos duplicados y calculando el perfilado numérico directo en DuckDB. |
+| El `README.md` repetía la sección de resultados e imágenes del reporte Quarto. | Se eliminó `## Hallazgos principales` y las figuras incrustadas de [`README.md`](README.md) (manteniendo los hallazgos narrativos exclusivamente en [`docs/reporte.qmd`](docs/reporte.qmd) y [`docs/metodologia.qmd`](docs/metodologia.qmd)) y se agregó la sección `## Uso de inteligencia artificial`. |
+| Reproducibilidad local y configuración de ambiente (Secciones 3–5 del Proyecto final). | Se fijó Python a `==3.12.*` en [`pyproject.toml`](pyproject.toml) y [`uv.lock`](uv.lock), se agregó [`.envrc`](.envrc) sin secretos, se actualizó [`src/progra_al2/db/mydb.py`](src/progra_al2/db/mydb.py) para leer `$DB`, se quitó el `SELECT` de vista previa de [`sql/02_clean.sql`](sql/02_clean.sql) y se crearon los scripts en [`pipelines/`](pipelines/) (`t01_download_data.sh`, `t02_build_db.sh` y `reproducir.sh`). |

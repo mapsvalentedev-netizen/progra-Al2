@@ -20,5 +20,3 @@ SELECT
     *
 FROM datos_limpios;
 
-SELECT * FROM clean.billboard_hot_100 LIMIT 5;
-

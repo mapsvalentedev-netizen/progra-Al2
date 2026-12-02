@@ -1,9 +1,9 @@
 # Billboard Hot 100: exploración y análisis (1958–2026)
 
-**Equipo:** Al²
+**Equipo:** Al²  
 **Integrantes:** Alfonso Gómez Urquiza García · Aldo Jesús Hernández Gutiérrez
 
-Análisis exploratorio del ranking semanal Billboard Hot 100 con DuckDB, SQL por capas (`raw` → `clean` → `model`), notebooks de Python y un reporte en Quarto dirigido a agencias de músicos y casas productoras.
+Producto de datos reproducible del ranking semanal *Billboard Hot 100* con DuckDB, SQL por capas (`raw` → `clean` → `model`), módulos reutilizables en Python 3.12, notebooks de análisis y un reporte en Quarto dirigido a agencias de músicos y casas productoras.
 
 ---
 
@@ -14,12 +14,13 @@ Análisis exploratorio del ranking semanal Billboard Hot 100 con DuckDB, SQL por
 - [Estructura del repositorio](#estructura-del-repositorio)
 - [Cómo reproducirlo](#cómo-reproducirlo)
 - [Capas de datos](#capas-de-datos)
+- [Módulos en `src/progra_al2`](#módulos-en-srcprogra_al2)
 - [Notebooks](#notebooks)
 - [Reporte final](#reporte-final)
-- [Hallazgos principales](#hallazgos-principales)
 - [Decisiones de calidad de datos](#decisiones-de-calidad-de-datos)
 - [Limitaciones](#limitaciones)
 - [Reflexión del equipo](#reflexión-del-equipo)
+- [Uso de inteligencia artificial](#uso-de-inteligencia-artificial)
 
 ---
 
@@ -27,12 +28,12 @@ Análisis exploratorio del ranking semanal Billboard Hot 100 con DuckDB, SQL por
 
 | | |
 |---|---|
-| **Fenómeno** | Las 100 canciones más populares de cada semana en Estados Unidos (ventas, radio y, recientemente, streaming) |
+| **Fenómeno** | Las 100 canciones más populares de cada semana en Estados Unidos (ventas, radio y, recientemente, *streaming*) |
 | **Productor original** | Revista Billboard |
 | **Compilador abierto** | Repositorio [`utdata/rwd-billboard-data`](https://github.com/utdata/rwd-billboard-data) (*Reporting With Data*, Universidad de Texas) |
 | **Archivo** | `data-out/hot-100-current.csv` |
 | **Condiciones de uso** | Compilación pública de rankings históricos de Billboard, disponible en GitHub para fines educativos y de análisis descriptivo |
-| **Cobertura temporal** | `1958-08-04` a `2026-11-21` (3,564 ediciones semanales) |
+| **Cobertura temporal** | `1958-08-04` a `2026-11-21` (3,564 ediciones semanales; corte utilizado en el análisis) |
 | **Cobertura geográfica** | Estados Unidos (implícita, sin variables geográficas) |
 | **Tamaño** | 356,400 filas (100 por semana) · 8 columnas originales |
 | **Unidad de observación** | Una canción en una posición de una edición semanal |
@@ -57,13 +58,13 @@ Análisis exploratorio del ranking semanal Billboard Hot 100 con DuckDB, SQL por
 
 **Pregunta central:** ¿qué patrones de éxito en el Billboard Hot 100 entre 1958 y 2026 pueden orientar las decisiones de agencias de músicos y casas productoras?
 
-Se responde con cinco preguntas:
+El análisis explora cinco dimensiones:
 
 1. ¿Qué **artistas** tienen más canciones distintas y cómo se compara su volumen con sus semanas por canción?
 2. ¿Qué **canciones** han permanecido más semanas, en qué año debutaron y qué posición máxima alcanzaron?
 3. ¿Qué artistas tienen más canciones **#1** y qué proporción de su catálogo llegó a la cima?
 4. ¿Qué canciones acumulan más **semanas en el #1** y qué proporción de su permanencia pasaron ahí?
-5. ¿Con qué regularidad aparece "**All I Want For Christmas Is You**" (Mariah Carey) y cómo evolucionó su mejor posición anual?
+5. ¿Con qué regularidad aparece **"All I Want For Christmas Is You"** (Mariah Carey) y cómo evolucionó su mejor posición anual?
 
 **Audiencia del reporte:** agencias de músicos y casas productoras que buscan decidir qué lanzar, cómo promoverlo y en qué derechos invertir.
 
@@ -73,27 +74,41 @@ Se responde con cinco preguntas:
 
 ```text
 progra-Al2/
-├── data/                      # No versionado (.gitignore)
+├── data/                              # No versionado (.gitignore)
 │   ├── raw/billboard-hot-100-current.csv
 │   └── db/billboard-hot-100.duckdb
+├── pipelines/
+│   ├── t01_download_data.sh           # Descarga el CSV original a data/raw/
+│   ├── t02_build_db.sh                # Construye raw → clean → model usando $DB
+│   └── reproducir.sh                  # Ejecución completa en un solo comando
 ├── sql/
-│   ├── 01_raw.sql             # Carga el CSV como texto
-│   ├── 02_clean.sql           # Tipos, nulos y row_id
-│   └── 03_model.sql           # Agregación anual por canción
+│   ├── 01_raw.sql                     # Carga el CSV como texto
+│   ├── 02_clean.sql                   # Tipos, nulos y row_id
+│   └── 03_model.sql                   # Agregación anual por canción
 ├── src/progra_al2/
 │   ├── __init__.py
-│   └── db/
+│   ├── db/
+│   │   ├── __init__.py
+│   │   └── mydb.py                    # get_db_path(), myquery(), run_queries()
+│   ├── analysis/
+│   │   ├── __init__.py
+│   │   ├── profiling.py               # Funciones de perfilado y calidad para nb01
+│   │   └── queries.py                 # Consultas analíticas para nb02
+│   └── visualization/
 │       ├── __init__.py
-│       └── mydb.py            # myquery(): consulta SQL → DataFrame
+│       └── viz.py                     # 5 funciones reutilizables de visualización
 ├── notebooks/
 │   ├── nb01_estructura_perfilado.ipynb
 │   └── nb02_preguntas_visualizaciones.ipynb
 ├── docs/
-│   ├── imgs/                  # Figuras 01–05 exportadas por nb02
-│   └── reporte.qmd            # Reporte final (Quarto → HTML)
-├── .gitignore                 # Excluye data/, *.csv, *.duckdb, docs/*.html, .venv/, etc.
-├── pyproject.toml
-├── uv.lock
+│   ├── imgs/                          # Figuras 01–05 exportadas por nb02
+│   ├── metodologia.qmd                # Nota metodológica (Quarto → HTML)
+│   └── reporte.qmd                    # Reporte narrativo final (Quarto → HTML)
+├── .envrc                             # Variables de ambiente local (DB y .venv)
+├── .gitignore                         # Excluye data/, *.csv, *.duckdb, docs/*.html, .venv/
+├── CHANGELOG.md                       # Registro de cambios y retroalimentación
+├── pyproject.toml                     # Dependencias y Python fijado a ==3.12.*
+├── uv.lock                            # Lockfile reproducible para Python 3.12
 └── README.md
 ```
 
@@ -101,68 +116,99 @@ progra-Al2/
 
 ## Cómo reproducirlo
 
-Requisitos: [uv](https://docs.astral.sh/uv/), Python ≥ 3.12, el [CLI de DuckDB](https://duckdb.org/docs/installation/) y [Quarto](https://quarto.org/docs/get-started/). Todos los comandos se ejecutan desde la raíz del repositorio.
+### Requisitos
 
-**1. Instalar dependencias**
+- **Python:** `3.12` (fijado en `pyproject.toml` como `==3.12.*` y bloqueado en `uv.lock`)
+- [**uv**](https://docs.astral.sh/uv/) (gestor de ambientes y dependencias)
+- [**DuckDB CLI**](https://duckdb.org/docs/installation/)
+- **Bash** y **curl**
+- [**Quarto**](https://quarto.org/docs/get-started/) (para renderizar los documentos `.qmd` a HTML)
+- [**direnv**](https://direnv.net/) *(opcional, para cargar `.envrc` automáticamente)*
 
-```bash
-uv sync
-```
+Todos los comandos se ejecutan desde la raíz del repositorio.
 
-**2. Descargar los datos** (no están versionados)
+### Opción A: ejecución local (sin Docker)
 
-```bash
-mkdir -p data/raw data/db
-```
+#### Reproducción completa en un solo comando
 
-```bash
-curl -L "https://raw.githubusercontent.com/utdata/rwd-billboard-data/main/data-out/hot-100-current.csv" -o data/raw/billboard-hot-100-current.csv
-```
-
-**3. Construir la base** (las tres capas se crean en orden, desde cero)
+El script [`pipelines/reproducir.sh`](pipelines/reproducir.sh) sincroniza el ambiente de Python 3.12, descarga el CSV, reconstruye las tres capas en DuckDB, ejecuta ambos notebooks en orden (regenerando las figuras de `docs/imgs/`) y renderiza los archivos Quarto:
 
 ```bash
-duckdb data/db/billboard-hot-100.duckdb -c ".read sql/01_raw.sql" -c ".read sql/02_clean.sql" -c ".read sql/03_model.sql"
+bash pipelines/reproducir.sh
 ```
 
-Verificación rápida de las tablas:
+Si ya cuentas con `data/raw/billboard-hot-100-current.csv` y quieres evitar volver a descargarlo (por ejemplo, para conservar un corte específico), agrega `--skip-download`:
 
 ```bash
-duckdb data/db/billboard-hot-100.duckdb -c "SHOW ALL TABLES;"
+bash pipelines/reproducir.sh --skip-download
 ```
 
-**4. Ejecutar los notebooks en orden** (regeneran las figuras de `docs/imgs/`)
+#### Ejecución paso a paso
 
-1. `nb01_estructura_perfilado.ipynb`: perfilado, calidad de datos y decisiones de limpieza.
-2. `nb02_preguntas_visualizaciones.ipynb`: las cinco preguntas, sus figuras y la evidencia adicional.
+**1. Instalar dependencias y configurar variables de entorno**
 
-Se pueden abrir en Jupyter (*Restart & Run All*):
+```bash
+uv sync --locked
+```
+
+Carga `.envrc` para definir `DB="$PWD/data/db/billboard-hot-100.duckdb"` y activar `.venv` (con `direnv allow` o `source .envrc`):
+
+```bash
+source .envrc
+```
+
+**2. Descargar los datos y construir la base DuckDB**
+
+```bash
+bash pipelines/t01_download_data.sh
+bash pipelines/t02_build_db.sh
+```
+
+Verificación rápida de las tablas desde DuckDB CLI (salir con `.quit` antes de abrir los notebooks para evitar bloqueos de archivo):
+
+```bash
+duckdb "$DB" -c "SHOW ALL TABLES;"
+```
+
+**3. Ejecutar los notebooks en orden**
+
+1. `notebooks/nb01_estructura_perfilado.ipynb`: perfilado, calidad de datos y decisiones de limpieza.
+2. `notebooks/nb02_preguntas_visualizaciones.ipynb`: las cinco preguntas, sus figuras y la evidencia adicional.
+
+Para abrirlos de forma interactiva en JupyterLab:
 
 ```bash
 uv run jupyter lab notebooks/
 ```
 
-O ejecutar sin abrirlos:
+O ejecutarlos de inicio a fin desde terminal:
 
 ```bash
 cd notebooks && uv run jupyter nbconvert --to notebook --execute --inplace nb01_estructura_perfilado.ipynb nb02_preguntas_visualizaciones.ipynb && cd ..
 ```
 
-**5. Renderizar el reporte**
+**4. Renderizar y abrir el reporte en Quarto**
 
 ```bash
 quarto render docs/reporte.qmd
+quarto render docs/metodologia.qmd
 ```
 
-El HTML queda en `docs/` con las imágenes incrustadas y no se versionan (`docs/*.html` está en `.gitignore`).
+Para abrir el reporte HTML generado desde la terminal en Linux/WSL:
 
-En los notebooks las consultas se hacen con `myquery`, que abre la base en modo solo lectura:
-
-```python
-from progra_al2.db.mydb import myquery
-
-myquery("SELECT COUNT(*) FROM clean.billboard_hot_100")
+```bash
+xdg-open docs/reporte.html
 ```
+
+Los HTML generados quedan en `docs/` con las imágenes incrustadas y no se versionan (`docs/*.html` está en `.gitignore`).
+
+### Opción B: ejecución con Docker *(pendiente)*
+
+> Esta sección se completará en la siguiente etapa con `Dockerfile`, `docker-compose.yml`, `.dockerignore` y la verificación de equivalencia entre ambientes.
+
+### Publicación automática (GitHub Pages) *(pendiente)*
+
+> El enlace al sitio publicado y el workflow `.github/workflows/pages.yml` se incorporarán al configurar Quarto + GitHub Actions.
 
 ---
 
@@ -185,61 +231,43 @@ myquery("SELECT COUNT(*) FROM clean.billboard_hot_100")
 
 ---
 
+## Módulos en `src/progra_al2`
+
+El código reutilizable vive en `src/progra_al2/` para mantener los notebooks centrados en las preguntas y su interpretación:
+
+- [`db/mydb.py`](src/progra_al2/db/mydb.py): `get_db_path()` (lee la variable de entorno `DB` con respaldo en `data/db/billboard-hot-100.duckdb`), `myquery()` y `run_queries()` para consultas en modo solo lectura.
+- [`analysis/profiling.py`](src/progra_al2/analysis/profiling.py): funciones de perfilado, conteo dinámico de nulos, detección de colisiones y estadísticas descriptivas calculadas directamente en DuckDB (`resumen_numerico`) para `nb01`.
+- [`analysis/queries.py`](src/progra_al2/analysis/queries.py): consultas analíticas de `nb02` sobre `model` y `clean`, evitando barridos duplicados de tablas.
+- [`visualization/viz.py`](src/progra_al2/visualization/viz.py): cinco funciones genéricas y estilizadas con `seaborn`, `matplotlib` y `adjustText` que exportan las figuras a `docs/imgs/`.
+
+---
+
 ## Notebooks
 
 ### [`nb01_estructura_perfilado.ipynb`](notebooks/nb01_estructura_perfilado.ipynb)
 
-Perfilado de la base en 15 preguntas (Q1–Q15): contexto y estructura, calidad y limpieza, perfilado por tipo de variable e implicaciones para el análisis. Cada respuesta va acompañada de la consulta que la verifica. Termina con las decisiones que se aplican en `nb02`.
+Perfilado de la base en flujo pregunta–código–respuesta (`Q1–Q15`): contexto y estructura, calidad y limpieza, perfilado por tipo de variable e implicaciones para el análisis. Termina con las decisiones aplicadas en `nb02`.
 
 ### [`nb02_preguntas_visualizaciones.ipynb`](notebooks/nb02_preguntas_visualizaciones.ipynb)
 
-Responde las cinco preguntas sobre `model` con una figura en seaborn, una interpretación y sus limitaciones. Incluye además la evidencia que respalda el reporte: artistas recientes con varios #1, canciones de catálogo que regresan a la lista y otras canciones de temporada.
+Responde las cinco preguntas sobre `model` usando los módulos de `analysis` y `visualization`, acompañadas de interpretación, limitaciones y evidencia adicional (artistas recientes con varios #1, regresos de catálogo y canciones de temporada).
 
-| # | Pregunta | Gráfica | Figura |
+| # | Pregunta | Gráfica | Figura exportada |
 |---|---|---|---|
-| 1 | Volumen de canciones frente a semanas por canción | Dispersión de artistas con 30+ canciones (Top 10 por volumen destacado) | [`figura_01`](docs/imgs/figura_01_artistas_volumen_permanencia.png) |
-| 2 | Canciones con más semanas en la lista | Barras horizontales (color = llegó o no al #1) | [`figura_02`](docs/imgs/figura_02_top10_canciones_semanas.png) |
-| 3 | Artistas con más canciones #1 | Barras horizontales | [`figura_03`](docs/imgs/figura_03_top10_artistas_no1.png) |
-| 4 | Canciones con más semanas en el #1 | Dispersión: semanas en el #1 frente a semanas totales (color = década del primer #1) | [`figura_04`](docs/imgs/figura_04_top10_canciones_no1.png) |
-| 5 | Presencia anual de "All I Want For Christmas Is You" | Barras por año (color = alcanzó #1) | [`figura_05`](docs/imgs/figura_05_aiwfc_presencia_anual.png) |
+| 1 | Volumen de canciones frente a semanas por canción | Dispersión de artistas con 30+ canciones (Top 10 por volumen destacado) | `docs/imgs/figura_01_artistas_volumen_permanencia.png` |
+| 2 | Canciones con más semanas en la lista | Barras horizontales (color = llegó o no al #1) | `docs/imgs/figura_02_top10_canciones_semanas.png` |
+| 3 | Artistas con más canciones #1 | Barras horizontales con conteo y tasa de conversión | `docs/imgs/figura_03_top10_artistas_no1.png` |
+| 4 | Canciones con más semanas en el #1 | Dispersión: semanas en el #1 frente a semanas totales (color = década del primer #1) | `docs/imgs/figura_04_top10_canciones_no1.png` |
+| 5 | Presencia anual de "All I Want For Christmas Is You" | Barras por año (color = alcanzó #1) | `docs/imgs/figura_05_aiwfc_presencia_anual.png` |
 
 ---
 
 ## Reporte final
 
-El reporte está en [`docs/reporte.qmd`](docs/reporte.qmd).
+Los resultados e interpretaciones completas dirigidas a la audiencia final viven exclusivamente en los documentos de Quarto (sin duplicarse en este `README.md`):
 
-| Sección | Qué incluye |
-|---|---|
-| **Pregunta central** | Pregunta, fuente, cobertura (1958–2026) y audiencia |
-| **Resumen ejecutivo** | Tres hallazgos clave para agencias y productoras |
-| **Resultados** | Las cinco figuras de `docs/imgs/`, cada una con su interpretación |
-| **Conclusiones** | Recomendaciones que se desprenden de los hallazgos |
-| **Limitaciones** | Qué no permiten afirmar los datos |
-
----
-
-## Hallazgos principales
-
-**P1: lanzar más canciones no se traduce en más semanas por canción.** Entre los 111 artistas con 30 o más canciones, los de mayor volumen promedian pocas semanas (Glee Cast, 1; Future y Rod Wave, 3). Los promedios más altos son de catálogos medianos: Mariah Carey (20), Luke Combs (19) y Keith Urban (18).
-
-![Volumen de canciones frente a semanas por canción](docs/imgs/figura_01_artistas_volumen_permanencia.png)
-
-**P2: una canción puede durar años sin llegar al #1.** Las 10 canciones con más semanas debutaron desde 2000, y 6 de ellas desde 2019. Lidera "Lose Control" de Teddy Swims (112 semanas). La mitad del Top 10 nunca llegó al #1.
-
-![Top 10 canciones con más semanas](docs/imgs/figura_02_top10_canciones_semanas.png)
-
-**P3: Taylor Swift es la única artista reciente con una cifra de #1 comparable a los clásicos.** Tiene 14 canciones #1, detrás de The Beatles (19) y Mariah Carey (16). Entre los artistas cuyo primer #1 llegó desde 2005, los siguientes suman 6.
-
-![Top 10 artistas con más canciones #1](docs/imgs/figura_03_top10_artistas_no1.png)
-
-**P4: el catálogo sigue ganando semanas en el #1.** "All I Want For Christmas Is You" es la segunda canción con más semanas en el #1 (22), todas ganadas desde 2019. En los 2010 y 2020 regresaron a la lista 74 canciones después de 10 años o más fuera, frente a 16 en todas las décadas anteriores.
-
-![Semanas en el #1 frente a semanas totales](docs/imgs/figura_04_top10_canciones_no1.png)
-
-**P5: una canción de temporada exitosa regresa cada año.** "All I Want For Christmas Is You" llega al #1 cada temporada desde 2019, y 33 canciones navideñas han vuelto a la lista en cinco o más temporadas.
-
-![Presencia anual de All I Want For Christmas Is You](docs/imgs/figura_05_aiwfc_presencia_anual.png)
+- [`docs/reporte.qmd`](docs/reporte.qmd): pregunta central, resumen ejecutivo, las cinco figuras con su interpretación, conclusiones y limitaciones.
+- [`docs/metodologia.qmd`](docs/metodologia.qmd): descripción del proceso de datos por capas, decisiones de calidad y limitaciones técnicas.
 
 ---
 
@@ -264,25 +292,31 @@ Aprendizajes de `nb01` que se aplican en todo el análisis:
 ## Limitaciones
 
 - **Colaboraciones:** `artista` guarda créditos compuestos (`"Artista A Featuring Artista B"`), por lo que los conteos por artista no suman sus colaboraciones.
-- **Dos formas de medir permanencia:** P2 usa el contador oficial (`MAX(max_semanas_en_lista)`) y P4 cuenta filas (`SUM(semanas_en_anio)`). Casi siempre coinciden, pero no siempre ("All I Want For Christmas Is You": 79 frente a 80).
+- **Dos formas de medir permanencia:** P2 usa el contador oficial (`MAX(max_semanas_en_lista)`) y P4 cuenta filas (`SUM(semanas_en_anio)`). Casi siempre coinciden, pero no siempre ("All I Want For Christmas Is You": 79 frente a 80; "Levitating": 77 frente a 37 por cambio de crédito con DaBaby).
 - **No hay datos de ingresos:** el Hot 100 es un ranking de popularidad; las recomendaciones de inversión deben validarse con datos de ventas o regalías.
 - **Datos al corte de `2026-11-21`:** 2026 está incompleto. "Choosin' Texas" sigue en el #1 y a "All I Want For Christmas Is You" le falta diciembre.
 - **Año calendario:** parte en dos las temporadas que cruzan diciembre y enero.
-- **Cambios de metodología:** Billboard pasó de ventas físicas y radio a descargas y streaming, y cambió sus reglas para canciones recurrentes. Los resultados son descriptivos, no causales.
+- **Cambios de metodología:** Billboard pasó de ventas físicas y radio a descargas y *streaming*, y cambió sus reglas para canciones recurrentes. Los resultados son descriptivos, no causales.
 - **Sesgo de mercado:** refleja solo el consumo en Estados Unidos.
 
 ---
 
 ## Reflexión del equipo
 
-**¿Qué aprendimos?**
-Los archivos SQL y los módulos de Python fueron muy útiles para trabajar con la base de datos. Nos permitieron reconstruir y versionar las tres capas, `raw`, `clean` y `model`, cada una con su propósito. Al principio no nos quedaba claro qué le tocaba a cada capa. `model` contiene los cálculos para el análisis, pero el trabajo de darle sentido a la base se hace principalmente en `clean`. Ahí revisamos que los registros sean coherentes, si hay duplicados y cómo tratar los valores faltantes.
+**¿Qué aprendimos?**  
+Los archivos SQL y los módulos de Python fueron muy útiles para trabajar con la base de datos. Nos permitieron reconstruir y versionar las tres capas, `raw`, `clean` y `model`, cada una con su propósito. Al principio no nos quedaba claro qué le tocaba a cada capa: `model` contiene los cálculos para el análisis, pero el trabajo de darle sentido a la base se hace principalmente en `clean`, donde revisamos coherencia de registros, duplicados y valores faltantes.
 
-**¿Qué fue lo más difícil?**
-Coordinar el trabajo en los notebooks con Git. Editamos los notebooks tanto en la interfaz de Visual Studio Code como en el editor de texto, y eso nos permitió dividirnos por secciones. Sin embargo, aunque cada quien trabajaba en celdas distintas, tuvimos un conflicto de Git. Habíamos creado las celdas de markdown de cada pregunta, pero no las celdas de código. Al agregar celdas nuevas, chocamos. Debimos crear desde el inicio todas las celdas, de markdown y de código, antes de repartirnos el archivo.
+**¿Qué fue lo más difícil?**  
+Coordinar el trabajo en los notebooks con Git. Editamos los notebooks tanto en Visual Studio Code como en editor de texto, lo que nos permitió dividirnos por secciones; sin embargo, al agregar celdas nuevas en paralelo tuvimos conflictos de Git. Aprendimos a definir primero la estructura de celdas y a extraer la lógica pesada hacia módulos en `src/` para reducir conflictos.
 
-**¿Qué hallazgo es más sólido y cuál más frágil?**
-Consideramos que el hallazgo más sólido es que "All I Want For Christmas Is You" de Mariah Carey llega al #1 cada año desde 2019, y que todas sus semanas en la lista caen entre noviembre y enero. Lo obtuvimos con un conteo directo que no depende de decisiones de cálculo. Creemos que el más frágil es que lanzar más canciones no se traduce en más semanas por canción. Solo contamos con las canciones de cada artista que llegaron al Hot 100, no con su catálogo completo. Es posible que lanzar más canciones sí aumente las probabilidades de entrar a la lista o de llegar al #1, pero sin el catálogo completo no lo podemos confirmar.
+**¿Qué hallazgo es más sólido y cuál más frágil?**  
+El hallazgo más sólido es que "All I Want For Christmas Is You" de Mariah Carey llega al #1 cada año desde 2019 y que todas sus semanas en la lista caen entre noviembre y enero, obtenido con un conteo directo que no depende de decisiones de cálculo. El más frágil es que lanzar más canciones no se traduce en más semanas por canción, ya que solo observamos las canciones que entraron al Hot 100 y no el catálogo completo de cada artista.
 
-**¿Qué cambiaríamos con más tiempo?**
-Enriqueceríamos la base con más información. Una base pública como el Hot 100 sirve para empezar de forma descriptiva y generar interés, pero no alcanza para un reporte más útil para el usuario final. Nos habría ayudado tener estadísticas de Spotify, medidas de musicalidad y ambiente, género y duración de las canciones. Con esa metadata podríamos ir más allá de los gráficos descriptivos e incluso plantear un modelo de machine learning.
+**¿Qué cambiaríamos con más tiempo?**  
+Enriqueceríamos la base con más información: estadísticas de *streaming* (como Spotify), medidas de musicalidad, género y duración de las canciones. Con esa metadata podríamos ir más allá de los gráficos descriptivos e incluso plantear modelos predictivos.
+
+---
+
+## Uso de inteligencia artificial
+
+Durante el proyecto utilizamos herramientas de IA como apoyo para consultas de sintaxis en SQL/DuckDB, `seaborn`, `matplotlib` y `adjustText`, aclaración de mensajes de error, y sugerencias de refactorización para modularizar en `src/progra_al2/` el código de perfilado, consultas y visualización propuesto por el equipo. Todo el código, las consultas, los notebooks y las interpretaciones fueron revisados, ejecutados y validados por el equipo.
