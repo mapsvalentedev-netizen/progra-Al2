@@ -169,7 +169,7 @@ def graficar_barras_ranking_categorias(
     col_pico: str = "col_pico",
     plantilla_anotacion: Callable[[object], str] | None = None,
     offset_x_texto: float = 1.5,
-    factor_xlim: float = 1.42,
+    factor_xlim: float = 1.65,
     etiqueta_x: str = "Eje X",
     etiqueta_y: str = "Eje Y",
     titulo: str = "Título del gráfico",
