@@ -28,7 +28,7 @@ Los datos provienen del repositorio público [utdata/rwd-billboard-data](https:/
 | clean | `clean.billboard_hot_100` | 356,400 | Una canción en una semana, con tipos corregidos y un identificador único |
 | model | `model.billboard_cancion_anio` | 40,006 | Una canción en un año calendario |
 
-Las cinco preguntas se respondieron sobre la capa model. Las gráficas se hicieron con seaborn. Todo el código está en los notebooks del repositorio.
+Las cinco preguntas se respondieron sobre la capa model (con consultas auxiliares de verificación mensual y estacional sobre clean). Las gráficas se hicieron con seaborn, matplotlib y adjustText. Las funciones reutilizables viven en `src/progra_al2/`, las capas de datos se construyen con los scripts en `sql/` y el análisis se ejecuta desde los notebooks del repositorio.
 
 ## Decisiones de calidad de datos
 
@@ -42,7 +42,7 @@ Se conservaron 29 empates de posición entre 1958 y 1989. Billboard los publicó
 
 Se conservaron las dos versiones de "Unchained Melody" que coincidieron 13 semanas en 1990. En la capa model cuentan como una sola canción.
 
-La columna de posición de la semana anterior marca los debuts de dos formas. Hasta 2021 vienen vacíos y desde 2022 vienen como 0. Ambos casos se tratan como faltantes.
+La columna de posición de la semana anterior marca los debuts de dos formas: hasta 2021 vienen como `NULL` y desde 2022 vienen como `0` (4,010 registros). En la capa `clean` se conserva el `0` tal como viene en la fuente, y ambos casos deben tratarse como faltantes al usar esta columna.
 
 ## Limitaciones técnicas
 
