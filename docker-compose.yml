@@ -7,4 +7,4 @@ services:
     volumes:
       - .:/app
     environment:
-      DB: /app/data/db/proyecto.duckdb
+      DB: /app/data/db/billboard-hot-100.duckdb
