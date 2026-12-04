@@ -74,13 +74,16 @@ El análisis explora cinco dimensiones:
 
 ```text
 progra-Al2/
+├── .github/
+│   └── workflows/
+│       └── pages.yml                  # Publicación automática en GitHub Pages
 ├── data/                              # No versionado (.gitignore)
 │   ├── raw/billboard-hot-100-current.csv
 │   └── db/billboard-hot-100.duckdb
 ├── pipelines/
 │   ├── t01_download_data.sh           # Descarga el CSV original a data/raw/
 │   ├── t02_build_db.sh                # Construye raw → clean → model usando $DB
-│   └── reproducir.sh                  # Ejecución completa en un solo comando
+│   └── reproducir.sh                  # Ejecución completa local en un solo comando
 ├── sql/
 │   ├── 01_raw.sql                     # Carga el CSV como texto
 │   ├── 02_clean.sql                   # Tipos, nulos y row_id
@@ -101,11 +104,16 @@ progra-Al2/
 │   ├── nb01_estructura_perfilado.ipynb
 │   └── nb02_preguntas_visualizaciones.ipynb
 ├── docs/
-│   ├── imgs/                          # Figuras 01–05 exportadas por nb02
+│   ├── imgs/                          # Figuras 01–05 exportadas por nb02 (versionadas)
 │   ├── metodologia.qmd                # Nota metodológica (Quarto → HTML)
 │   └── reporte.qmd                    # Reporte narrativo final (Quarto → HTML)
+├── Dockerfile                         # Imagen Python 3.12 + uv + DuckDB + JupyterLab
+├── docker-compose.yml                 # Servicio analysis, puerto 8888, volumen y DB
+├── .dockerignore                      # Excluye data/, .venv/, .git/ y cachés de la imagen
 ├── .envrc                             # Variables de ambiente local (DB y .venv)
-├── .gitignore                         # Excluye data/, *.csv, *.duckdb, docs/*.html, .venv/
+├── .gitignore                         # Excluye data/, *.csv, *.duckdb, _site/, .quarto/, .venv/
+├── _quarto.yml                        # Configuración del sitio Quarto para GitHub Pages
+├── index.qmd                          # Página de inicio del sitio publicado
 ├── CHANGELOG.md                       # Registro de cambios y retroalimentación
 ├── pyproject.toml                     # Dependencias y Python fijado a ==3.12.*
 ├── uv.lock                            # Lockfile reproducible para Python 3.12
@@ -118,12 +126,15 @@ progra-Al2/
 
 ### Requisitos
 
-- **Python:** `3.12` (fijado en `pyproject.toml` como `==3.12.*` y bloqueado en `uv.lock`)
-- [**uv**](https://docs.astral.sh/uv/) (gestor de ambientes y dependencias)
-- [**DuckDB CLI**](https://duckdb.org/docs/installation/)
-- **Bash** y **curl**
-- [**Quarto**](https://quarto.org/docs/get-started/) (para renderizar los documentos `.qmd` a HTML)
-- [**direnv**](https://direnv.net/) *(opcional, para cargar `.envrc` automáticamente)*
+- **Opción A (local):**
+  - **Python:** `3.12` (fijado en `pyproject.toml` como `==3.12.*` y bloqueado en `uv.lock`)
+  - [**uv**](https://docs.astral.sh/uv/) (gestor de ambientes y dependencias)
+  - [**DuckDB CLI**](https://duckdb.org/docs/installation/)
+  - **Bash** y **curl**
+  - [**Quarto**](https://quarto.org/docs/get-started/) (para renderizar el sitio y los reportes `.qmd`)
+  - [**direnv**](https://direnv.net/) *(opcional, para cargar `.envrc` automáticamente)*
+- **Opción B (Docker):**
+  - [**Docker**](https://docs.docker.com/get-docker/) con **Docker Compose** (no requiere instalar Python, `uv`, DuckDB ni Jupyter localmente; Quarto se mantiene fuera del contenedor)
 
 Todos los comandos se ejecutan desde la raíz del repositorio.
 
@@ -379,4 +390,4 @@ Enriqueceríamos la base con más información: estadísticas de *streaming* (co
 
 ## Uso de inteligencia artificial
 
-Durante el proyecto utilizamos herramientas de IA como apoyo para consultas de sintaxis en SQL/DuckDB, `seaborn`, `matplotlib` y `adjustText`, aclaración de mensajes de error, y sugerencias de refactorización para modularizar en `src/progra_al2/`. Todo el código, las consultas, los notebooks y las interpretaciones fueron revisados, ejecutados y validados por el equipo.
+Durante el proyecto utilizamos herramientas de IA (Gemini 3.8 Flash y Gemini 4 Hydrogen) como apoyo para consultas de sintaxis en SQL/DuckDB, `seaborn`, `matplotlib` y `adjustText`, aclaración de mensajes de error, y sugerencias de refactorización para modularizar en `src/progra_al2/`. Todo el código, las consultas, los notebooks y las interpretaciones fueron revisados, ejecutados y validados por el equipo.
