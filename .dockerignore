@@ -1,0 +1,13 @@
+.git/
+.venv/
+data/
+_site/
+.quarto/
+.env
+.env.*
+.secrets
+.secrets/
+**/.secrets
+**/.secrets/**
+**/__pycache__/
+**/.ipynb_checkpoints/

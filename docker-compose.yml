@@ -1,0 +1,10 @@
+services:
+  analysis:
+    build: .
+    image: billboard-hot-100-final
+    ports:
+      - "127.0.0.1:8888:8888"
+    volumes:
+      - .:/app
+    environment:
+      DB: /app/data/db/proyecto.duckdb
