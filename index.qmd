@@ -1,0 +1,14 @@
+---
+title: "Billboard Hot 100: exploración y análisis (1958–2026)"
+subtitle: "Producto de datos reproducible — Equipo Al²"
+lang: es
+format:
+  html:
+    embed-resources: true
+---
+
+Este sitio presenta el producto de datos reproducible sobre el ranking semanal *Billboard Hot 100* (1958–2026), elaborado por **Alfonso Gómez Urquiza García** y **Aldo Jesús Hernández Gutiérrez** (Equipo Al²).
+
+El análisis explora qué patrones de éxito comercial pueden orientar las decisiones de agencias de músicos y casas productoras a partir de cinco dimensiones: volumen de lanzamientos, permanencia en la lista, dominio del puesto #1, regresos de catálogo y canciones de temporada.
+
+[Ver el reporte completo](docs/reporte.html)
