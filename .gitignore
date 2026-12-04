@@ -162,3 +162,6 @@ desktop.ini
 
 # Reportes de Quarto renderizados (se regeneran con quarto render)
 docs/*.html
+
+/.quarto/
+**/*.quarto_ipynb
