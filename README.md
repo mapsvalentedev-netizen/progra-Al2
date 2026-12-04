@@ -202,13 +202,73 @@ xdg-open docs/reporte.html
 
 Los HTML generados quedan en `docs/` con las imágenes incrustadas y no se versionan (`docs/*.html` está en `.gitignore`).
 
-### Opción B: ejecución con Docker *(pendiente)*
+### Opción B: ejecución con Docker
 
-> Esta sección se completará en la siguiente etapa con `Dockerfile`, `docker-compose.yml`, `.dockerignore` y la verificación de equivalencia entre ambientes.
+Esta alternativa solo requiere tener instalado **Docker** con **Docker Compose** (no es necesario instalar Python, `uv`, DuckDB ni Jupyter localmente). La imagen (`python:3.12-slim`) utiliza un ambiente virtual independiente en `/opt/venv`, monta el repositorio en `/app` y define `DB=/app/data/db/billboard-hot-100.duckdb` en `docker-compose.yml`.
 
-### Publicación automática (GitHub Pages) *(pendiente)*
+**1. Construir la imagen e iniciar el servicio**
 
-> El enlace al sitio publicado y el workflow `.github/workflows/pages.yml` se incorporarán al configurar Quarto + GitHub Actions.
+```bash
+docker compose build
+docker compose up -d
+```
+
+**2. Descargar los datos y construir la base DuckDB dentro del contenedor**
+
+```bash
+docker compose exec analysis bash pipelines/t01_download_data.sh
+docker compose exec analysis bash pipelines/t02_build_db.sh
+```
+
+Para consultar la base desde la terminal del contenedor (salir con `.quit` antes de abrir los notebooks):
+
+```bash
+docker compose exec analysis duckdb /app/data/db/billboard-hot-100.duckdb -c "SHOW ALL TABLES;"
+```
+
+**3. Ejecutar los notebooks en JupyterLab y regenerar las figuras**
+
+Obtén la URL con el token de acceso desde los logs del servicio:
+
+```bash
+docker compose logs analysis
+```
+
+Abre `http://127.0.0.1:8888/lab?token=...` en tu navegador y ejecuta en orden `notebooks/nb01_estructura_perfilado.ipynb` y `notebooks/nb02_preguntas_visualizaciones.ipynb` (*Kernel → Restart Kernel and Run All Cells*). Gracias al volumen `.:/app`, las cinco figuras generadas quedan disponibles automáticamente en `docs/imgs/` en tu computadora local.
+
+**4. Detener el servicio al terminar**
+
+```bash
+docker compose down
+```
+
+### Verificación de equivalencia entre ambientes
+
+Se probaron ambas modalidades desde un clon limpio del repositorio (sin datos ni bases previas), ejecutando los mismos scripts de `pipelines/`, los mismos SQL de `sql/` y los mismos notebooks sobre la descarga del `2026-12-03`:
+
+| Capa | Tabla | Opción A (local) | Opción B (Docker) |
+|---|---|---:|---:|
+| `raw` | `raw.billboard_hot_100_current` | 356,600 | 356,600 |
+| `clean` | `clean.billboard_hot_100` | 356,600 | 356,600 |
+| `model` | `model.billboard_cancion_anio` | 40,015 | 40,015 |
+
+En ambos ambientes se obtuvieron exactamente los mismos conteos por capa, los mismos resultados analíticos y las 5 figuras (`figura_01`–`figura_05`) regeneradas en `docs/imgs/`.
+
+> **Nota sobre la actualización semanal de la fuente:** el reporte narrativo (`docs/reporte.qmd`) y el perfilado inicial se documentaron con el corte al `2026-11-21` (356,400 filas en `raw`/`clean` y 40,006 en `model`). Como `utdata/rwd-billboard-data` es una fuente viva que publica 100 registros nuevos cada semana, la verificación realizada el `2026-12-03` incluye dos semanas adicionales (+200 filas). Si se vuelve a descargar en una fecha posterior, es esperado observar ligeras variaciones en los totales y en las métricas de artistas o canciones activas en las semanas más recientes, sin que ello altere las conclusiones estructurales del análisis realizado en este corte.
+
+### Publicación automática (GitHub Pages)
+
+El reporte está publicado en GitHub Pages:
+
+- **Sitio publicado:** https://mapsvalentedev-netizen.github.io/progra-Al2/
+
+La configuración del sitio vive en `_quarto.yml` e `index.qmd` (`execute: enabled: false`, renderizando `index.qmd` y `docs/reporte.qmd` con las figuras previamente versionadas en `docs/imgs/`). Para previsualizar o renderizar el sitio localmente:
+
+```bash
+quarto render .
+```
+
+El workflow `.github/workflows/pages.yml` renderiza y publica automáticamente `_site/` en GitHub Pages cada vez que se integran cambios a `main` (o manualmente mediante `workflow_dispatch`), sin descargar datos, reconstruir DuckDB ni ejecutar notebooks.
 
 ---
 
@@ -319,4 +379,4 @@ Enriqueceríamos la base con más información: estadísticas de *streaming* (co
 
 ## Uso de inteligencia artificial
 
-Durante el proyecto utilizamos herramientas de IA como apoyo para consultas de sintaxis en SQL/DuckDB, `seaborn`, `matplotlib` y `adjustText`, aclaración de mensajes de error, y sugerencias de refactorización para modularizar en `src/progra_al2/` el código de perfilado, consultas y visualización propuesto por el equipo. Todo el código, las consultas, los notebooks y las interpretaciones fueron revisados, ejecutados y validados por el equipo.
+Durante el proyecto utilizamos herramientas de IA como apoyo para consultas de sintaxis en SQL/DuckDB, `seaborn`, `matplotlib` y `adjustText`, aclaración de mensajes de error, y sugerencias de refactorización para modularizar en `src/progra_al2/`. Todo el código, las consultas, los notebooks y las interpretaciones fueron revisados, ejecutados y validados por el equipo.
