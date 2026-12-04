@@ -1,0 +1,24 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - index.qmd
+    - docs/reporte.qmd
+
+website:
+  title: "Billboard Hot 100 (1958–2026)"
+  navbar:
+    left:
+      - href: index.qmd
+        text: Inicio
+      - href: docs/reporte.qmd
+        text: Reporte
+
+format:
+  html:
+    theme: cosmo
+    toc: true
+    lang: es-MX
+
+execute:
+  enabled: false
